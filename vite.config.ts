@@ -10,6 +10,7 @@ export default defineConfig({
             include: [ 'src' ]
         },
         environment: 'jsdom',
+        exclude: [ 'e2e/**', 'node_modules/**' ],
         restoreMocks: true
     }
 });

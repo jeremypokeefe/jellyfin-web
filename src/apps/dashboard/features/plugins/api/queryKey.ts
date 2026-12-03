@@ -1,6 +1,2 @@
-export enum QueryKey {
-    ConfigurationPages = 'ConfigurationPages',
-    Packages = 'Packages',
-    Plugins = 'Plugins',
-    Repositories = 'Repositories'
-}
+/** @deprecated Import from `../hooks/queryKeys` */
+export { QueryKey } from '../hooks/queryKeys';

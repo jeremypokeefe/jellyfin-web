@@ -12,6 +12,7 @@ If you have any questions, please join one of our [development chat rooms](https
 
 * New files **MUST** be written in TypeScript.
 * API interactions **MUST** be made using the Jellyfin TypeScript SDK.
+* Dashboard and Modern features **MUST** use the layered layout: `data/repositories` → `data/services` → `hooks` → `components` (see [AGENTS.md](./AGENTS.md) and [docs/architecture.md](./docs/architecture.md)).
 * New app pages **MUST** be written using React components using `src/components/Page.tsx` as the base component.
 * **SHOULD** be covered by unit tests when possible (legacy component/view code is deemed untestable).
 * **SHOULD** avoid whitespace only changes in unchanged sections of code.

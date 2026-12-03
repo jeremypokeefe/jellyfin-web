@@ -28,6 +28,14 @@ jobs:
     with:
       commit: ${{ github.event.pull_request.head.sha }}
 
+  e2e:
+    name: E2E smoke tests 🎭
+    if: ${{ always() && !cancelled() }}
+    uses: ./.github/workflows/__e2e.yml
+    permissions: {}
+    with:
+      commit: ${{ github.event.pull_request.head.sha }}
+
   codeql:
     name: GitHub CodeQL 🔬
     if: ${{ always() && !cancelled() }}

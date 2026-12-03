@@ -1,0 +1,14 @@
+---
+description: Canonical agent rules for Jellyfin Web
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the repo root before making any change — it is the canonical source for
+layer boundaries, verifiers, and migration scope.
+
+Then read the `AGENTS.md` of the app you are editing; it takes precedence for files inside it:
+
+- `src/apps/dashboard/AGENTS.md` — admin dashboard
+- `src/apps/modern/AGENTS.md` — modern library UX
+
+Do not restate these rules here. This file is a pointer, not a copy.

@@ -11,6 +11,7 @@
     "@babel/preset-react": "7.29.7",
     "@eslint-community/eslint-plugin-eslint-comments": "4.7.2",
     "@eslint/js": "9.39.5",
+    "@playwright/test": "1.55.0",
     "@stylistic/eslint-plugin": "4.4.1",
     "@stylistic/stylelint-plugin": "3.1.3",
     "@types/dompurify": "3.0.5",
@@ -169,6 +170,12 @@
     "lint": "eslint",
     "test": "vitest --watch=false --config vite.config.ts",
     "test:watch": "vitest --config vite.config.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
+    "verify:feature-components": "node scripts/check-feature-components-root.mjs",
+    "verify:docs-specs": "node scripts/verify-docs-specs.mjs",
+    "verify:layers": "node scripts/verify-layers.mjs",
+    "verify": "npm run verify:feature-components && npm run verify:docs-specs && npm run verify:layers && npm run build:check && npm run lint && npm run test",
     "stylelint": "stylelint \"src/**/*.{css,scss}\""
   },
   "engines": {

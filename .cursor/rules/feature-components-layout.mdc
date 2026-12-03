@@ -1,0 +1,35 @@
+---
+description: Feature components folder layout and root file cap
+globs: src/apps/{dashboard,modern}/features/**/components/**
+alwaysApply: false
+---
+
+# Feature Components Layout
+
+Keep `src/apps/{dashboard,modern}/features/<feature>/components/` organized by task, not flat.
+
+## Root file cap
+
+- Max **8** root-level `.ts`/`.tsx` files per feature `components/` directory.
+- Subfolders do not count toward the cap.
+- Grandfathered features with higher limits are listed in `scripts/check-feature-components-root.mjs`. Do not add files to their roots.
+
+## When adding a component
+
+1. Prefer an existing task subfolder over the root.
+2. Create a new subfolder when the root is at or near the cap, or when 3+ related files share a task.
+
+## Example subfolders
+
+| Subfolder | Purpose |
+|-----------|---------|
+| `list/` | Table, columns, empty states |
+| `dialogs/` | Confirmation and action modals |
+| `forms/` | Create/edit sections |
+| `filter/` | Filter controls (modern libraries) |
+| `buttons/` | Action buttons (modern details) |
+
+## Imports
+
+- Use explicit paths from `src` (e.g. `apps/dashboard/features/plugins/components/PluginCard`).
+- Do not add barrel `index.ts` files unless the feature already uses them.

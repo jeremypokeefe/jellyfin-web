@@ -6,6 +6,11 @@ node_modules
 # test coverage
 coverage
 
+# playwright
+test-results/
+playwright-report/
+blob-report/
+
 # config
 config.json
 

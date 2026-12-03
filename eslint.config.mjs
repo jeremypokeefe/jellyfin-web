@@ -40,6 +40,9 @@ export default tseslint.config(
             'node_modules',
             'coverage',
             'dist',
+            'e2e',
+            'playwright.config.ts',
+            'scripts',
             '.idea',
             '.vscode'
         ]
@@ -415,6 +418,95 @@ export default tseslint.config(
             'sonarjs/no-invariant-returns': 'warn',
             'sonarjs/no-nested-functions': 'off',
             'sonarjs/void-use': 'off'
+        }
+    },
+
+    // Layer: repositories (strict)
+    {
+        files: [ 'src/**/data/repositories/**/*.{ts,tsx}' ],
+        rules: {
+            'no-restricted-imports': [
+                'error',
+                {
+                    paths: [
+                        { name: 'react', message: 'Repositories must not use React' },
+                        { name: 'react-dom', message: 'Repositories must not use React' },
+                        { name: '@tanstack/react-query', message: 'Repositories must not use TanStack Query' }
+                    ],
+                    patterns: [
+                        { group: [ '@mui/*' ], message: 'Repositories must not use MUI' }
+                    ]
+                }
+            ]
+        }
+    },
+
+    // Layer: services (strict)
+    {
+        files: [ 'src/**/data/services/**/*.{ts,tsx}' ],
+        rules: {
+            'no-restricted-imports': [
+                'error',
+                {
+                    paths: [
+                        { name: 'react', message: 'Services must not use React' },
+                        { name: '@tanstack/react-query', message: 'Services must not use TanStack Query' }
+                    ],
+                    patterns: [
+                        { group: [ '@mui/*' ], message: 'Services must not use MUI' },
+                        {
+                            group: [ '@jellyfin/sdk/lib/utils/api/*' ],
+                            message: 'Call SDK through repositories, not from services'
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+
+    // Layer: feature components (warn during migration)
+    {
+        files: [
+            'src/apps/dashboard/features/**/components/**/*.{ts,tsx}',
+            'src/apps/modern/features/**/components/**/*.{ts,tsx}'
+        ],
+        rules: {
+            'no-restricted-imports': [
+                'warn',
+                {
+                    paths: [
+                        {
+                            name: '@jellyfin/sdk',
+                            message: 'Components must use hooks, not the SDK'
+                        },
+                        {
+                            name: '@tanstack/react-query',
+                            message: 'Components must use feature hooks for server state'
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+
+    // Layer: feature hooks (warn on direct SDK utils during migration)
+    {
+        files: [
+            'src/apps/dashboard/features/**/hooks/**/*.{ts,tsx}',
+            'src/apps/modern/features/**/hooks/**/*.{ts,tsx}'
+        ],
+        rules: {
+            'no-restricted-imports': [
+                'warn',
+                {
+                    patterns: [
+                        {
+                            group: [ '@jellyfin/sdk/lib/utils/api/*' ],
+                            message: 'Use repositories/services instead of SDK utils in hooks'
+                        }
+                    ]
+                }
+            ]
         }
     }
 );
