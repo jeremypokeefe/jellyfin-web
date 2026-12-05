@@ -39,6 +39,9 @@ jobs:
           - stylelint
           - build:check
           - test
+          - verify:feature-components
+          - verify:docs-specs
+          - verify:layers
 
     steps:
       - name: Checkout ⬇️

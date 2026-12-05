@@ -72,3 +72,5 @@ Jellyfin Web is the frontend used for most of the clients available for end user
    ```
 
 Review the [Contributing Guide](./CONTRIBUTING.md) for more information on our process and tech stack.
+
+For an architecture overview and internal audits, see [docs/architecture.md](./docs/architecture.md).
